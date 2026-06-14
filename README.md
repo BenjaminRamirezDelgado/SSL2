@@ -10,10 +10,6 @@ Anio de cursada: 2026, 1er cuatrimestre
 
 ## Integrantes del equipo
 
-- FRUTOS, Agustin
-  - Correo electronico: afrutos@frba.utn.edu.ar
-  - Usuario de GitHub: agustinfrutos-utn
-
 - LOPEZ, Santiago Ruben
   - Correo electronico: santlopez@frba.utn.edu.ar
   - Usuario de GitHub: santlopez-prog
