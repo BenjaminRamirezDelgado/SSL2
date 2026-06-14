@@ -1,29 +1,25 @@
+#include "String.h"
+
 #include <stdio.h>
 
-int sonIguales(char *primerElemento, char *segundoElemento) {
+int main(int argc, char *argv[])
+{
+    char **argument = argv + 1;
+    char *base;
 
-    char *punteroPrimero;
-    char *punteroSegundo;
+    if (argc <= 2) {
+        printf("1\n");
+        return 0;
+    }
 
-    for (punteroPrimero = primerElemento, punteroSegundo =segundoElemento; *punteroPrimero != '\0' && *punteroSegundo != '\0'; punteroPrimero++, punteroSegundo++)
-        if (*punteroPrimero != *punteroSegundo)
-            return 0;
+    base = *argument;
 
-    return 1;
-}
-
-int main(int argc, char *argv[]) {
-
-    char *argumentoBase = argv[1];
-
-    //tomo el primer argumento como base, para comparar con el resto, ya que todos deben ser iguales.
-    // el primero que no coincida con el primer argumento ya devuelvo 0
-    for (char **argumentos = argv + 2; *argumentos != NULL; argumentos++) {
-        if (!sonIguales(argumentoBase, *argumentos)) {
-            printf("0");
+    for (argument = argument + 1; *argument != NULL; argument++)
+        if (!AreEqual(base, *argument)) {
+            printf("0\n");
             return 0;
         }
-    }
-    printf("1");
+
+    printf("1\n");
     return 0;
 }

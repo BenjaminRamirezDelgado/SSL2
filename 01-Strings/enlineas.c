@@ -1,9 +1,11 @@
 #include <stdio.h>
 
-int main (int argc, char *argv[])
+int main(int argc, char *argv[])
 {
-    for (int i=1; i < argc; i++){
-        printf("%s\n", argv[i]);
-    }
+    (void)argc;
+
+    for (char **argument = argv + 1; *argument != NULL; argument++)
+        printf("%s\n", *argument);
+
     return 0;
 }

@@ -1,22 +1,21 @@
+#include "String.h"
+
 #include <stdio.h>
 
-int longitud(char *cadenaDeCaracteres) {
-    int cantidad;
-    for (cantidad = 0; *cadenaDeCaracteres != '\0'; cadenaDeCaracteres++)
-        cantidad++;
+int main(int argc, char *argv[])
+{
+    char **argument = argv + 1;
+    char *longest;
+    if (argc <= 1)
+        return 0;
 
-    return cantidad;
-}
+    longest = *argument;
 
-int main(int argc, char *argv[]) {
+    for (argument = argument + 1; *argument != NULL; argument++)
+        if (GetLength(*argument) > GetLength(longest))
+            longest = *argument;
 
-    char *mayorLongitud = argv[1];
-
-    for (char **argumentos = argv + 2; *argumentos != NULL; argumentos++)
-        if (longitud(*argumentos) > longitud(mayorLongitud))
-            mayorLongitud = *argumentos;
-
-    printf("%s\n", mayorLongitud);
+    printf("%s\n", longest);
 
     return 0;
 }
