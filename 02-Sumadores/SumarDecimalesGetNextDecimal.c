@@ -5,6 +5,10 @@
 #include "SumarDecimalesGetNextDecimal.h"
 
 
+bool isNonzeroDigit(char c) {
+    return c >= '1' && c <= '9';
+}
+
 bool isValidDigit(char c) {
     return c >= '0' && c <= '9';
 }
@@ -13,7 +17,7 @@ bool isValidDigit(char c) {
 bool GetNextDecimal(FILE *s, int *p) {
     char current;
     int numero = 0;
-    int signo = 1;
+    bool negativo = false;
 
 A:
     if (fread(&current, sizeof(char), 1, s) != 1) {
@@ -21,11 +25,11 @@ A:
     }
 
     if (current == '-') {
-        signo = -1;
+        negativo = true;
         goto B;
     }
 
-    if (isValidDigit(current)) {
+    if (isNonzeroDigit(current)) {
         goto C;
     }
 
@@ -33,11 +37,12 @@ A:
 
 
 B:
+    // Después del '-' debe venir un nonzero-digit
     if (fread(&current, sizeof(char), 1, s) != 1) {
         return false;
     }
 
-    if (isValidDigit(current)) {
+    if (isNonzeroDigit(current)) {
         goto C;
     }
 
@@ -55,13 +60,28 @@ C:
         goto C;
     }
 
-FIN:
-    if (signo == -1) {
-        *p = -numero;
-    } else {
-        *p = numero;
+    if (current == '\'') {
+        goto D;
     }
 
+    goto FIN;
+
+
+D:
+    // Después de una comilla debe venir obligatoriamente un dígito
+    if (fread(&current, sizeof(char), 1, s) != 1) {
+        return false;
+    }
+
+    if (isValidDigit(current)) {
+        goto C;
+    }
+
+    return false;
+
+
+FIN:
+    *p = negativo ? -numero : numero;
     return true;
 }
 
@@ -71,11 +91,14 @@ int main(void) {
     int current;
 
     while (GetNextDecimal(stdin, &current)) {
-        if((current > 0 && suma > INT_MAX - current) || (current < 0 && suma < INT_MIN - current) ){
+
+        if ((current > 0 && suma > INT_MAX - current) ||
+            (current < 0 && suma < INT_MIN - current)) {
+
             fprintf(stderr, "Error: overflow\n");
             return 1;
-
         }
+
         suma += current;
 
         printf("current = %d\n", current);
