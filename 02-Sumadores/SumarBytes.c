@@ -7,3 +7,8 @@ int SumarBytes(void)
     for(;(c = getchar()) != EOF;) suma += c;
     return suma;
 }
+int main (void){
+
+    SumarBytes();
+    return 0;
+}

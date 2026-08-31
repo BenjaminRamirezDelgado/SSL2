@@ -12,3 +12,10 @@ int SumarInts(void)
 
     return suma;
 }
+
+int main (void){
+
+    SumarInts();
+
+    return 0;
+}
