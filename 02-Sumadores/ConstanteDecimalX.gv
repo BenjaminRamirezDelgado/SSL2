@@ -1,0 +1,26 @@
+digraph Dados {
+
+    rankdir=LR;
+
+    inicio [shape=point];
+
+    A [shape=circle, label="A"];
+    B [shape=circle, label="B"];
+    C [shape=circle, label="C"];
+    FIN [shape=doublecircle, label="FIN"];
+    ERROR [shape=circle, label="ERROR"];
+
+    inicio -> A;
+
+    // Estado A: leer primer byte
+    A -> B [label="0xE2"];
+    A -> ERROR [label="otro / EOF"];
+
+    // Estado B: leer segundo byte
+    B -> C [label="0x9A"];
+    B -> ERROR [label="otro / EOF"];
+
+    // Estado C: leer tercer byte
+    C -> FIN [label="0x80..0x85"];
+    C -> ERROR [label="otro / EOF"];
+}

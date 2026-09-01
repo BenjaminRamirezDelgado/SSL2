@@ -1,0 +1,33 @@
+digraph ConstanteDecimalC23 {
+
+    rankdir=LR;
+
+    inicio [shape=point];
+
+    A [shape=circle, label="A"];
+    B [shape=circle, label="B"];
+    C [shape=circle, label="C"];
+    D [shape=circle, label="D"];
+    FIN [shape=doublecircle, label="FIN"];
+    ERROR [shape=doublecircle, label="ERROR"];
+
+    inicio -> A;
+
+    // A: inicio
+    A -> B [label="'-'"];
+    A -> C [label="1-9"];
+    A -> ERROR [label="otro / EOF"];
+
+    // B: después de '-'
+    B -> C [label="1-9"];
+    B -> ERROR [label="otro / EOF"];
+
+    // C: leyendo dígitos
+    C -> C [label="0-9"];
+    C -> D [label="'"];
+    C -> FIN [label="otro / EOF"];
+
+    // D: después de una comilla
+    D -> C [label="0-9"];
+    D -> ERROR [label="otro / EOF"];
+}
