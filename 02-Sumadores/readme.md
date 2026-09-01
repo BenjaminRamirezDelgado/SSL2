@@ -437,3 +437,348 @@ q0 → q1 → q1 → q1 → q2
 ```
 
 Como después de `'` es obligatorio encontrar un dígito, `123'` no pertenece al lenguaje.
+
+
+# Formalización del lenguaje `dados`
+
+Definimos el lenguaje `dados` como el conjunto de cadenas formadas por uno o más símbolos de dados:
+
+```text
+⚀ ⚁ ⚂ ⚃ ⚄ ⚅
+```
+
+Cada símbolo representa un valor:
+
+```text
+⚀ = 1
+⚁ = 2
+⚂ = 3
+⚃ = 4
+⚄ = 5
+⚅ = 6
+```
+
+Por lo tanto, algunos ejemplos de cadenas pertenecientes al lenguaje son:
+
+```text
+⚀
+⚁
+⚂⚄
+⚀⚁⚅
+⚅⚅⚅
+```
+
+Mientras que no pertenecen:
+
+```text
+ε
+123
+⚀A
+⚀⚀A
+```
+
+donde `ε` representa la cadena vacía.
+
+---
+
+## i. Por comprensión utilizando operaciones de strings y de conjuntos
+
+Definimos el alfabeto:
+
+```text
+Σ = {⚀, ⚁, ⚂, ⚃, ⚄, ⚅}
+```
+
+El lenguaje `L(dados)` está formado por todas las cadenas no vacías cuyos caracteres pertenecen al conjunto de dados:
+
+```text
+L(dados) = { w ∈ Σ* | |w| ≥ 1 }
+```
+
+Es decir:
+
+> Una cadena pertenece a `L(dados)` si está formada exclusivamente por símbolos de dados y contiene al menos uno.
+
+Por ejemplo:
+
+```text
+⚀ ∈ L(dados)
+⚂⚄ ∈ L(dados)
+⚀⚁⚅ ∈ L(dados)
+```
+
+Mientras que:
+
+```text
+ε ∉ L(dados)
+⚀A ∉ L(dados)
+123 ∉ L(dados)
+```
+
+---
+
+## ii. Con Expresiones Regulares
+
+La expresión regular formal que representa el lenguaje es:
+
+```text
+(⚀ | ⚁ | ⚂ | ⚃ | ⚄ | ⚅)+
+```
+
+El operador `+` indica una o más apariciones de cualquiera de los seis símbolos.
+
+---
+
+## iii. Con RegEx
+
+Utilizando la sintaxis habitual de expresiones regulares:
+
+```regex
+^(⚀|⚁|⚂|⚃|⚄|⚅)+$
+```
+
+Los caracteres `^` y `$` indican que toda la cadena debe pertenecer al lenguaje.
+
+Por ejemplo:
+
+```text
+⚀⚂⚅
+```
+
+coincide con la expresión.
+
+En cambio:
+
+```text
+⚀⚂A
+```
+
+no coincide porque `A` no es un símbolo de dado.
+
+La cadena vacía tampoco coincide porque se requiere al menos un dado.
+
+---
+
+## iv. Con Gramática Formal
+
+Podemos definir una gramática formal:
+
+```text
+G = (V, Σ, P, S)
+```
+
+### Variables
+
+```text
+V = {S, D, R}
+```
+
+### Terminales
+
+```text
+Σ = {⚀, ⚁, ⚂, ⚃, ⚄, ⚅}
+```
+
+### Símbolo inicial
+
+```text
+S
+```
+
+### Producciones
+
+```text
+S → D R
+
+R → ε
+  | D R
+
+D → ⚀ | ⚁ | ⚂ | ⚃ | ⚄ | ⚅
+```
+
+Donde `ε` representa la cadena vacía.
+
+La producción:
+
+```text
+S → D R
+```
+
+garantiza que la cadena tenga al menos un dado.
+
+La producción:
+
+```text
+R → D R
+```
+
+permite agregar más dados.
+
+La producción:
+
+```text
+R → ε
+```
+
+permite finalizar la cadena.
+
+### Ejemplo de derivación
+
+Para generar:
+
+```text
+⚀⚂⚅
+```
+
+podemos realizar:
+
+```text
+S
+→ D R
+→ ⚀ R
+→ ⚀ D R
+→ ⚀⚂ R
+→ ⚀⚂ D R
+→ ⚀⚂⚅ R
+→ ⚀⚂⚅
+```
+
+Por lo tanto:
+
+```text
+⚀⚂⚅ ∈ L(dados)
+```
+
+---
+
+## v. Con BNF
+
+La misma gramática puede expresarse utilizando BNF:
+
+```bnf
+<dados> ::= <dado> <resto>
+
+<resto> ::= <dado> <resto>
+          | ""
+
+<dado> ::= "⚀"
+         | "⚁"
+         | "⚂"
+         | "⚃"
+         | "⚄"
+         | "⚅"
+```
+
+La producción:
+
+```bnf
+<dados> ::= <dado> <resto>
+```
+
+establece que debe existir al menos un dado.
+
+La producción:
+
+```bnf
+<resto> ::= <dado> <resto> | ""
+```
+
+permite continuar agregando dados o terminar.
+
+---
+
+## vi. Con Autómata Finito
+
+El lenguaje puede reconocerse mediante un Autómata Finito Determinista (AFD).
+
+### Estados
+
+```text
+q0 = estado inicial
+q1 = estado de aceptación
+q2 = estado de error
+```
+
+### Transiciones
+
+| Estado | Entrada                | Estado siguiente |
+| ------ | ---------------------- | ---------------- |
+| q0     | ⚀, ⚁, ⚂, ⚃, ⚄, ⚅       | q1               |
+| q1     | ⚀, ⚁, ⚂, ⚃, ⚄, ⚅       | q1               |
+| q0     | cualquier otra entrada | q2               |
+| q1     | cualquier otra entrada | q2               |
+
+`q1` es un estado de aceptación.
+
+### Representación
+
+```text
+                         ⚀ ⚁ ⚂ ⚃ ⚄ ⚅
+                    ┌────────────────────┐
+                    │                    ▼
+                  ┌─────┐             ┌─────┐
+        inicio →  │ q0  │────────────>│ q1* │
+                  └─────┘             └──┬──┘
+                                         │
+                                         │ ⚀ ⚁ ⚂ ⚃ ⚄ ⚅
+                                         │
+                                         └──────────┐
+                                                    │
+                                                    ▼
+                                                   q1*
+```
+
+Donde `*` indica un estado de aceptación.
+
+### Ejemplo: `⚀⚂⚅`
+
+El autómata realiza:
+
+```text
+q0
+ │
+ │ ⚀
+ ▼
+q1
+ │
+ │ ⚂
+ ▼
+q1
+ │
+ │ ⚅
+ ▼
+q1
+```
+
+Al finalizar la entrada, el autómata se encuentra en `q1`, que es un estado de aceptación.
+
+Por lo tanto:
+
+```text
+⚀⚂⚅ ∈ L(dados)
+```
+
+### Ejemplo inválido: `⚀⚂A`
+
+```text
+q0
+ │
+ │ ⚀
+ ▼
+q1
+ │
+ │ ⚂
+ ▼
+q1
+ │
+ │ A
+ ▼
+q2
+```
+
+Como `q2` no es un estado de aceptación:
+
+```text
+⚀⚂A ∉ L(dados)
+```
+

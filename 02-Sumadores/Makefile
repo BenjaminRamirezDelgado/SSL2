@@ -1,4 +1,4 @@
-all: bin SumarBytes SumarInts SumarInt_Ns SumarDecimalesScanf SumarDecimalesGetNextDecimal 
+all: bin SumarBytes SumarInts SumarInt_Ns SumarDecimalesScanf SumarDecimalesGetNextDecimal SumarX
 
 bin:
 	mkdir -p bin
@@ -14,6 +14,8 @@ SumarDecimalesScanf:
 	gcc SumarDecimalesScanf.c -o bin/SumarDecimalesScanf
 SumarDecimalesGetNextDecimal: SumarDecimalesGetNextDecimal.h
 	gcc SumarDecimalesGetNextDecimal.c -o bin/SumarDecimalesGetNextDecimal
+SumarX: SumarX.h
+	gcc SumarX.c -o bin/SumarX
 
 clean:
 	rm -rf bin 
