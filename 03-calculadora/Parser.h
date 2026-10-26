@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdint.h>
+
+#ifndef PARSER_H
+#define PARSER_H
+
+typedef enum{
+NUMBER,
+IDENTIFIER,
+PLUS,
+MULTIPLY,
+NEWLINE,
+END_OF_INPUT,
+ERROR
+}tokenType;
+
+typedef struct 
+{
+    tokenType type;
+    uint32_t int_value;
+}token_t ;
+
+typedef struct  {
+token_t* token;
+node_t* r_node;
+node_t* l_lode;
+}node_t;
+
+
+
+token_t* token_create(); //devuelve un puntero a token que debe ser liberado
+
+
+#endif
