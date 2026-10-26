@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <limits.h>
 
 #ifndef PARSER_H
 #define PARSER_H
@@ -18,6 +19,7 @@ typedef struct
 {
     tokenType type;
     uint32_t int_value;
+    char identifier;
 }token_t ;
 
 typedef struct  {
@@ -28,7 +30,7 @@ node_t* l_lode;
 
 
 
+/* Funciones para crear y liberar tokens y nodos */
 token_t* token_create(); //devuelve un puntero a token que debe ser liberado
-
 
 #endif
