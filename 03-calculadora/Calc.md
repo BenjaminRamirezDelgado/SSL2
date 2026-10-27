@@ -136,7 +136,7 @@ La semántica del lenguaje establece cómo se interpretan y simplifican las expr
 
 Cada token `NUMBER` representa un número natural decimal. Su valor se obtiene interpretando cada secuencia de símbolos según la tabla de codificación definida en la especificación léxica y concatenando los dígitos correspondientes.
 
-La representación numérica utilizada para mostrar los resultados es la misma que se emplea en la entrada.
+La representación numérica utilizada para mostrar los resultados es decimal.
 
 ### 4.2. Identificadores
 
@@ -146,7 +146,7 @@ Cada token `IDENTIFIER` representa una variable simbólica. Como el lenguaje no 
 
 La multiplicación se aplica a los factores de un término respetando la precedencia establecida en la gramática.
 
-Dentro de una cadena de multiplicaciones, los factores numéricos se multiplican entre sí, independientemente de la posición que ocupen entre los factores simbólicos. El producto resultante se ubica en la posición del primer factor numérico, conservando el orden relativo de los identificadores.
+Dentro de una cadena de multiplicaciones, los factores numéricos se multiplican entre sí, independientemente de la posición que ocupen entre los factores simbólicos. El producto resultante se ubica en la primer posicion, conservando el orden relativo de los identificadores.
 
 Si todos los factores son numéricos, el resultado es el producto numérico correspondiente.
 
@@ -155,25 +155,26 @@ Si algún factor numérico es cero, el resultado de toda la multiplicación es c
 Ejemplos:
 
 ```text
-0⚁*0⚂       → 0⚅
-0⚁*A*0⚂     → 0⚅*A
-A*0⚁*0⚂     → A*0⚅
-A*0⚁*B*0⚂   → A*0⚅*B
-00*A         → 00
+0⚁*0⚂       → 6
+0⚁*A*0⚂     → 6*A
+A*0⚁*B*0⚂   → 6*A*B
+00*A        → 0
 ```
 
 ### 4.4. Suma
 
 La suma se aplica a los términos respetando la precedencia definida en la gramática.
 
-Los sumandos numéricos consecutivos se suman y se reemplazan por un único número, ubicado en la posición del primer sumando numérico. Los términos simbólicos se conservan sin combinarlos algebraicamente.
+Los sumandos numéricos se suman y se reemplazan por un único número, ubicado en la primer posición del término. Los términos simbólicos se conservan sin combinarlos algebraicamente.
+La sula de un nulo mas un identificador da como resultado el identificador.
 
 Por ejemplo:
 
 ```text
-0⚀+0⚁       → 0⚂
-A+0⚁+0⚂     → A+0⚄
-0⚀+A+0⚁     → 0⚀+A+0⚁
+0⚀+0⚁       → 3
+A+0⚁+0⚂     → 5+A
+0⚀+A+0⚁     → 3+A
+00+A        → A
 ```
 
 No se realizan transformaciones algebraicas adicionales, como combinar términos iguales, distribuir multiplicaciones sobre sumas o reordenar sumandos.
@@ -186,13 +187,13 @@ Las operaciones de igual precedencia se interpretan de izquierda a derecha. Las 
 
 ### 4.6. Resultado
 
-Por cada expresión válida de la entrada, la calculadora produce una línea con su expresión simplificada. La salida utiliza los operadores y la representación numérica definidos para el lenguaje.
+Por cada expresión válida de la entrada, la calculadora produce una línea con su expresión simplificada. La salida utiliza los operadores y representa los numeros en formato decimal.
 
 Cada expresión se procesa independientemente de las demás.
 
 ### 4.7. Errores semánticos y desbordamiento
 
-Si durante una operación numérica el resultado excede el rango representable por el tipo `int` de C, se informa un error por el flujo de error estándar y el programa termina con un código de salida distinto de cero.
+Si durante una operación numérica el resultado excede el rango representable por el tipo `uint_32_t` de C, se informa un error por el flujo de error estándar y el programa termina con un código de salida distinto de cero.
 
 La implementación debe detectar el desbordamiento antes de ejecutar una operación que pueda provocarlo.
 
