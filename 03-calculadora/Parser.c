@@ -6,15 +6,17 @@
 #include <inttypes.h>
 #include "Scanner.h"
 
-#define MAX_IDS   64
-#define MAX_EXPR  1024
-#define MAX_TXT   160
+#define MAX_IDS 64
+#define MAX_EXPR 1024
+#define MAX_TXT 160
 
-token_t *token_create(void) {
+token_t *token_create(void)
+{
     return malloc(sizeof(token_t));
 }
 
-void token_destroy(token_t *token) {
+void token_destroy(token_t *token)
+{
     free(token);
 }
 
@@ -22,7 +24,8 @@ static token_t *actual = NULL;
 
 /* ---------------- Errores ---------------- */
 
-static bool errorSintactico(const char *mensaje) {
+static bool errorSintactico(const char *mensaje)
+{
     if (actual->type == ERROR)
         fprintf(stderr, "Error lexico: entrada invalida\n");
     else
@@ -31,19 +34,22 @@ static bool errorSintactico(const char *mensaje) {
     return false;
 }
 
-static bool errorSemantico(const char *mensaje) {
+static bool errorSemantico(const char *mensaje)
+{
     fprintf(stderr, "Error semantico: %s\n", mensaje);
     return false;
 }
 
-static bool desbordamiento(void) {
+static bool desbordamiento(void)
+{
     return errorSemantico("desbordamiento de uint32_t");
 }
 
 /* ---------------- Operaciones numericas ---------------- */
 
 static bool multiplicar(uint32_t a, uint32_t b,
-                        uint32_t *resultado) {
+                        uint32_t *resultado)
+{
     if (a != 0 && b > UINT32_MAX / a)
         return false;
 
@@ -52,7 +58,8 @@ static bool multiplicar(uint32_t a, uint32_t b,
 }
 
 static bool sumar(uint32_t a, uint32_t b,
-                  uint32_t *resultado) {
+                  uint32_t *resultado)
+{
     if (a > UINT32_MAX - b)
         return false;
 
@@ -62,21 +69,24 @@ static bool sumar(uint32_t a, uint32_t b,
 
 /* ---------------- Termino ---------------- */
 
-typedef struct {
+typedef struct
+{
     bool tieneNumero;
     uint32_t producto;
     char ids[MAX_IDS];
     int nIds;
 } termino_t;
 
-static bool terminoEsNumerico(const termino_t *t) {
+static bool terminoEsNumerico(const termino_t *t)
+{
     return t->nIds == 0 ||
            (t->tieneNumero && t->producto == 0);
 }
 
 /* ---------------- Expresion ---------------- */
 
-typedef struct {
+typedef struct
+{
     bool hayNumero;
     uint32_t suma;
     char texto[MAX_EXPR];
@@ -84,10 +94,9 @@ typedef struct {
 } expr_t;
 
 /* Agrega un identificador al texto del termino. */
-static bool agregarIdentificadores(const termino_t *t,
-                                   int i,
-                                   char *tmp,
-                                   int *k) {
+static bool agregarIdentificadores(const termino_t *t,int i,char *tmp,
+int *k)
+{
     if (i >= t->nIds)
         return true;
 
@@ -95,22 +104,26 @@ static bool agregarIdentificadores(const termino_t *t,
         tmp + *k,
         "%s%c",
         *k ? "*" : "",
-        t->ids[i]
-    );
+        t->ids[i]);
 
     *k += escritos;
 
     return agregarIdentificadores(t, i + 1, tmp, k);
 }
 
-static bool agregarTermino(expr_t *e, const termino_t *t) {
-    if (terminoEsNumerico(t)) {
+static bool agregarTermino(expr_t *e, const termino_t *t)
+{
+    if (terminoEsNumerico(t))
+    {
         uint32_t valor = t->tieneNumero ? t->producto : 0;
 
-        if (!e->hayNumero) {
+        if (!e->hayNumero)
+        {
             e->hayNumero = true;
             e->suma = valor;
-        } else if (!sumar(e->suma, valor, &e->suma)) {
+        }
+        else if (!sumar(e->suma, valor, &e->suma))
+        {
             return desbordamiento();
         }
 
@@ -132,13 +145,14 @@ static bool agregarTermino(expr_t *e, const termino_t *t) {
     if (e->largo > 0)
         e->texto[e->largo++] = '+';
 
-    memcpy(e->texto + e->largo, tmp, (size_t) k + 1);
+    memcpy(e->texto + e->largo, tmp, (size_t)k + 1);
     e->largo += k;
 
     return true;
 }
 
-static void imprimirExpresion(const expr_t *e) {
+static void imprimirExpresion(const expr_t *e)
+{
     bool imprimeNumero =
         e->hayNumero && (e->suma != 0 || e->largo == 0);
 
@@ -153,7 +167,8 @@ static void imprimirExpresion(const expr_t *e) {
 
 /* ---------------- Avance del scanner ---------------- */
 
-static void avanzar(void) {
+static void avanzar(void)
+{
     token_t *anterior = actual;
     actual = getNextToken();
     token_destroy(anterior);
@@ -166,14 +181,19 @@ static void avanzar(void) {
  *     NUMBER
  *     IDENTIFIER
  */
-static bool factor(termino_t *t) {
-    if (actual->type == NUMBER) {
-        uint32_t v = (uint32_t) actual->int_value;
+static bool factor(termino_t *t)
+{
+    if (actual->type == NUMBER)
+    {
+        uint32_t v = (uint32_t)actual->int_value;
 
-        if (!t->tieneNumero) {
+        if (!t->tieneNumero)
+        {
             t->tieneNumero = true;
             t->producto = v;
-        } else if (!multiplicar(t->producto, v, &t->producto)) {
+        }
+        else if (!multiplicar(t->producto, v, &t->producto))
+        {
             return desbordamiento();
         }
 
@@ -181,19 +201,19 @@ static bool factor(termino_t *t) {
         return true;
     }
 
-    if (actual->type == IDENTIFIER) {
+    if (actual->type == IDENTIFIER)
+    {
         if (t->nIds >= MAX_IDS)
             return errorSemantico("termino demasiado largo");
 
-        t->ids[t->nIds++] = (char) actual->identifier;
+        t->ids[t->nIds++] = (char)actual->identifier;
 
         avanzar();
         return true;
     }
 
     return errorSintactico(
-        "se esperaba un numero o un identificador"
-    );
+        "se esperaba un numero o un identificador");
 }
 
 /*
@@ -205,7 +225,8 @@ static bool factor(termino_t *t) {
  *     epsilon
  */
 
-static bool termTail(termino_t *t) {
+static bool termTail(termino_t *t)
+{
     if (actual->type != MULTIPLY)
         return true;
 
@@ -217,7 +238,8 @@ static bool termTail(termino_t *t) {
     return termTail(t);
 }
 
-static bool term(expr_t *e) {
+static bool term(expr_t *e)
+{
     termino_t t = {0};
 
     if (!factor(&t))
@@ -238,7 +260,8 @@ static bool term(expr_t *e) {
  *     epsilon
  */
 
-static bool expressionTail(expr_t *e) {
+static bool expressionTail(expr_t *e)
+{
     if (actual->type != PLUS)
         return true;
 
@@ -250,7 +273,8 @@ static bool expressionTail(expr_t *e) {
     return expressionTail(e);
 }
 
-static bool expression(expr_t *e) {
+static bool expression(expr_t *e)
+{
     if (!term(e))
         return false;
 
@@ -264,7 +288,8 @@ static bool expression(expr_t *e) {
  *     expression EOF
  */
 
-static bool translationUnit(void) {
+static bool translationUnit(void)
+{
     if (actual->type == END_OF_INPUT)
         return true;
 
@@ -273,24 +298,26 @@ static bool translationUnit(void) {
     if (!expression(&e))
         return false;
 
-    if (actual->type == NEWLINE) {
+    if (actual->type == NEWLINE)
+    {
         imprimirExpresion(&e);
         avanzar();
 
         return translationUnit();
     }
 
-    if (actual->type == END_OF_INPUT) {
+    if (actual->type == END_OF_INPUT)
+    {
         imprimirExpresion(&e);
         return true;
     }
 
     return errorSintactico(
-        "se esperaba un salto de linea o el fin de entrada"
-    );
+        "se esperaba un salto de linea o el fin de entrada");
 }
 
-bool parse(void) {
+bool parse(void)
+{
     avanzar();
 
     bool resultado = translationUnit();
