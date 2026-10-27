@@ -183,21 +183,21 @@ static void avanzar(void)
  */
 static bool factor(termino_t *t)
 {
-    if (actual->type == NUMBER)
+    if (actual->type == NUMBER)                           //si es numero, lo guarda en la productoria
     {
         uint32_t v = (uint32_t)actual->int_value;
 
-        if (!t->tieneNumero)
+        if (!t->tieneNumero)                              //si el termino_t aun no tiene numero, lo almacena y cambia su estado (tiene numero=true)
         {
             t->tieneNumero = true;
             t->producto = v;
         }
-        else if (!multiplicar(t->producto, v, &t->producto))
+        else if (!multiplicar(t->producto, v, &t->producto)) // si el termino ya tiene numero, agrega el token a la productoria
         {
-            return desbordamiento();
+            return desbordamiento();                         // entra por aca si desborda el resultado
         }
 
-        avanzar();
+        avanzar();                                           //en este punto, necesita consumir un nuevo token
         return true;
     }
 
