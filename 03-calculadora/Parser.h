@@ -23,11 +23,6 @@ typedef struct
     char identifier;
 }token_t ;
 
-/*typedef struct  {
-token_t* token;
-node_t* r_node;
-node_t* l_lode;
-}node_t;*/
 
 
 
