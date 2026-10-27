@@ -10,10 +10,6 @@ Anio de cursada: 2026, 1er cuatrimestre
 
 ## Integrantes del equipo
 
-- LOPEZ, Santiago Ruben
-  - Correo electronico: santlopez@frba.utn.edu.ar
-  - Usuario de GitHub: santlopez-prog
-
 - MUJICA MAMANI, Jonathan
   - Correo electronico: jmujicamamani@frba.utn.edu.ar
   - Usuario de GitHub: JoniMujica
@@ -21,10 +17,6 @@ Anio de cursada: 2026, 1er cuatrimestre
 - RAMIREZ DELGADO, Anderson Benjamin
   - Correo electronico: aramirezdelgado@frba.utn.edu.ar
   - Usuario de GitHub: BenjaminRamirezDelgado
-
-- SCHIPPER, Brian
-  - Correo electronico: bschipper@frba.utn.edu.ar
-  - Usuario de GitHub: SchipperBrian
 
 - VALENZISI, Bruno
   - Correo electronico: bvalenzisi@frba.utn.edu.ar
