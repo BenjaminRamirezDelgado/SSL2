@@ -24,8 +24,6 @@ uint32_t value;
 char identificador
 }token_t;
 
-
-
 void token_destruct(token_t* token);
 token_t* token_create(token_type type);
 

@@ -79,14 +79,12 @@ translation-unit:
     statement EOF
 
 statement:
-    assignment
-    expression
+    IDENTIFIER statement-identifier-tail
+    NUMBER term-tail expression-tail
 
-assignment:
-    IDENTIFIER ASSIGN NUMBER
-
-expression:
-    term expression-tail
+statement-identifier-tail:
+    ASSIGN NUMBER
+    term-tail expression-tail
 
 expression-tail:
     PLUS term expression-tail
