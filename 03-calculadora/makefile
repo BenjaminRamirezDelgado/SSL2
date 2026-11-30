@@ -1,9 +1,5 @@
-CC = gcc
-TARGET = calc
-SOURCES = main.c Parser.c Scanner.c
-
-$(TARGET): $(SOURCES) Parser.h Scanner.h
-	$(CC) $(SOURCES) -o $(TARGET)
+all:
+	gcc Main.c Parser.c Scanner.c -o calculadora
 
 clean:
-	rm -f $(TARGET)
+	rm -f calculadora

@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 #ifndef MAIN_H
 #define MAIN_H
@@ -21,7 +22,7 @@ ERROR
 typedef struct {
 token_type type;
 uint32_t value;
-char identificador
+char identificador;
 }token_t;
 
 void token_destruct(token_t* token);

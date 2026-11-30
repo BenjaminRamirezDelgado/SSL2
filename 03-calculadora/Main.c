@@ -2,6 +2,6 @@
 #include"Scanner.h"
 
 int main(void) {
-   if(!parse()) printf("no se pudo completar la operaciín");
+   if(!parse()) printf("no se pudo completar la operacion");
     return 0;
 }

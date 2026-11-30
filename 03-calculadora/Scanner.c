@@ -21,9 +21,23 @@ bool isDieByte(int c) {
     return c >= 0x80 && c <= 0x85;
 }
 
+token_t *token_create(token_type type) {
+    token_t* new_token = malloc(sizeof(token_t));
+    new_token->type=type;
+    return new_token;
+}
+
+void token_destruct(token_t *token) {
+    free(token);
+}
+
 bool isSecondDie(int c) {
     return c >= 0x80 && c <= 0x82;
 }
+
+
+
+
 
 token_t *getNextToken(void) {
 
