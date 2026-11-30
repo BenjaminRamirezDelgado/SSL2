@@ -2,10 +2,6 @@
 #include "Scanner.h"
 #include "Main.h"
 
-#include <stdio.h>
-#include <stdint.h>
-#include <stdbool.h>
-
 #define BYTE1 0xE2
 #define BYTE2 0x9A
 
