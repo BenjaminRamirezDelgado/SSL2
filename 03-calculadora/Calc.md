@@ -104,32 +104,37 @@ factor:
 
 ### 3.2. Descripción de las reglas
 
-- `translation-unit`: representa una entrada vacía o una secuencia de sentencias. Cada sentencia puede finalizar con un salto de línea; también se admite que la última sentencia termine directamente con el fin de entrada.
-- `statement`: representa una asignación o una expresión aritmética.
-- `assignment`: representa la asignación de un número a un identificador.
-- `expression`: representa una expresión formada por un término y una posible continuación mediante sumas.
-- `expression-tail`: permite incorporar más términos separados por el operador `PLUS`. La alternativa `ε` indica que no hay más sumas.
-- `term`: representa un factor seguido de una posible continuación mediante multiplicaciones.
-- `term-tail`: permite incorporar más factores separados por el operador `MULTIPLY`. La alternativa `ε` indica que no hay más multiplicaciones.
-- `factor`: representa un número o un identificador.
+- translation-unit: representa una entrada vacía o una secuencia de sentencias. Cada sentencia puede finalizar con un salto de línea; también se admite que la última sentencia termine directamente con el fin de entrada.
+
+- statement: representa una sentencia que puede comenzar con un identificador o un número. Si comienza con un identificador, puede tratarse de una asignación o de una expresión aritmética. Si comienza con un número, representa una expresión aritmética.
+
+- statement-identifier-tail: determina cómo continúa una sentencia que comienza con un identificador. La alternativa ASSIGN NUMBER representa una asignación de un número al identificador, mientras que term-tail expression-tail permite continuar con una expresión aritmética cuyo primer factor es el identificador.
+
+- expression-tail: permite incorporar más términos separados por el operador PLUS. La alternativa ε indica que no hay más sumas.
+
+- term: representa un factor seguido de una posible continuación mediante multiplicaciones.
+
+- term-tail: permite incorporar más factores separados por el operador MULTIPLY. La alternativa ε indica que no hay más multiplicaciones.
+
+- factor: representa un número o un identificador.
 
 La separación entre `expression` y `term` establece la precedencia de los operadores: las multiplicaciones se agrupan antes que las sumas.
 
-La gramática no presenta recursión izquierda, por lo que resulta adecuada para implementar un parser descendente recursivo.
+
 
 ### 3.3. Ejemplos sintácticos
 
 Sentencias válidas:
 
 ```text
+A=0⚀
+B=0⚁
+C=⚅⚀
 0⚀+0⚁
 0⚁*0⚂
 0⚀+0⚁*0⚂
 A+0⚁
 0⚁*A*0⚂
-A=0⚀
-B=0⚁
-C=⚅⚀
 ```
 
 Sentencias inválidas:
@@ -146,7 +151,6 @@ A=A+0⚁
 B=A
 ```
 
-Los ejemplos inválidos presentan operadores sin operandos, operadores consecutivos sin un operando intermedio, identificadores consecutivos sin un operador entre ellos o asignaciones que no respetan la sintaxis definida.
 
 ## 4. Especificación semántica
 
