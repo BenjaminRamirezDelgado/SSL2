@@ -2,7 +2,7 @@
 #include "Parser.h"
 #include "Scanner.h"
 #include "Main.h"
-#include <inttypes.h>
+
 
 #define SYMBOL_TABLE_SIZE 26
 
@@ -33,8 +33,13 @@ bool match(token_type expected) {
     if (current_token->type != expected)
         return false;
 
+
     token_destruct(current_token);
     current_token = getNextToken();
+        if(current_token->type==ERROR) {
+        printf("Se produjo un error lexico, token invalido");
+        return false;
+    }
 
     return true;
 }
@@ -73,7 +78,7 @@ bool statement(void) {
     if (current_token->type == NUMBER) {
 
         result = current_token->value;
-        match(NUMBER);
+        if (!match(NUMBER)) return false;
 
         if (!term_tail(&result))
             return false;
@@ -98,13 +103,13 @@ bool statement_identifier_tail(void) {
 
     char identifier = current_token->identificador;
 
-    match(IDENTIFIER);
+    if (!match(IDENTIFIER)) return false;
 
     int index = identifier - 'A';
 
     if (current_token->type == ASSIGN) {
 
-        match(ASSIGN);
+        if(!match(ASSIGN))return false;
 
         if (current_token->type != NUMBER) {
             printf("Error sintactico: se esperaba NUMBER\n");
@@ -113,7 +118,7 @@ bool statement_identifier_tail(void) {
 
         uint64_t value = current_token->value;
 
-        match(NUMBER);
+        if(!match(NUMBER))return false;
 
         if (symbol_table[index] == NULL) {
             symbol_table[index] = malloc(sizeof(uint64_t));
@@ -148,7 +153,7 @@ bool expression_tail(uint64_t *result) {
 
     if (current_token->type == PLUS) {
 
-        match(PLUS);
+        if(!match(PLUS))return false;
 
         uint64_t term_result;
 
@@ -188,7 +193,7 @@ bool term_tail(uint64_t *result) {
 
     if (current_token->type == MULTIPLY) {
 
-        match(MULTIPLY);
+        if(!match(MULTIPLY))return false;
 
         uint64_t value;
 
@@ -218,7 +223,7 @@ bool factor(uint64_t *value) {
 
         *value = current_token->value;
 
-        match(NUMBER);
+        if(!match(NUMBER))return false;
 
         return true;
     }
@@ -227,7 +232,7 @@ bool factor(uint64_t *value) {
 
         char identifier = current_token->identificador;
 
-        match(IDENTIFIER);
+        if(!match(IDENTIFIER))return false;
 
         int index = identifier - 'A';
 
