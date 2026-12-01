@@ -37,14 +37,14 @@ bool isSecondDie(int c) {
 
 token_t *getNextToken(void) {
 
-    int c;
-    int primero;
-    int segundo;
-    int digito;
+    int c=0;
+    int primero=0;
+    int segundo=0;
+    int digito=0;
 
     uint32_t currentValue = 0;
 
-    token_t *new_token;
+    token_t *new_token=NULL;
 
     goto q0;
 
